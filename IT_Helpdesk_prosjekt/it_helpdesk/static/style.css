@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; color: #243044; background: #f4f6fa; }
+.wrap { width: min(1100px, 92%); margin: auto; }
+header { background: #173b66; color: white; padding: 16px 0; }
+.header-row, .title-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+h1 { margin: 0; font-size: 25px; }
+nav { display: flex; gap: 18px; }
+nav a { color: white; text-decoration: none; }
+main { min-height: 78vh; padding-top: 30px; padding-bottom: 40px; }
+h2 { margin-bottom: 6px; }
+p { line-height: 1.5; }
+.button, button { display: inline-block; background: #1769aa; color: white; border: 0; padding: 10px 15px; border-radius: 6px; text-decoration: none; cursor: pointer; font-size: 14px; }
+.button:hover, button:hover { background: #105487; }
+.table-scroll { overflow-x: auto; background: white; border-radius: 10px; box-shadow: 0 2px 10px #172b4d12; }
+table { border-collapse: collapse; width: 100%; min-width: 850px; }
+th, td { padding: 13px 12px; border-bottom: 1px solid #e6eaf0; text-align: left; vertical-align: top; }
+th { background: #eaf0f7; }
+small { display: block; color: #68778b; margin-top: 4px; }
+.description { max-width: 240px; overflow-wrap: anywhere; }
+.status { background: #e9f2fb; padding: 5px 8px; border-radius: 20px; font-size: 13px; }
+.inline-form { display: flex; gap: 6px; }
+select, input, textarea { font: inherit; padding: 10px; border: 1px solid #cbd4df; border-radius: 6px; background: white; width: 100%; }
+.inline-form select { min-width: 125px; }
+.ticket-form { max-width: 600px; background: white; padding: 22px; border-radius: 10px; box-shadow: 0 2px 10px #172b4d12; display: grid; gap: 9px; }
+.ticket-form label { font-weight: bold; margin-top: 8px; }
+.ticket-form button { margin-top: 12px; }
+.message { padding: 12px; border-radius: 6px; }
+.success { background: #e5f7eb; color: #176534; }
+.error { background: #fdeaea; color: #9c2424; }
+.empty { text-align: center; background: white; padding: 35px; border-radius: 10px; }
+footer { background: #e7ecf2; padding: 18px 0; color: #5c6878; font-size: 13px; }
+@media (max-width: 600px) { .header-row, .title-row { align-items: flex-start; flex-direction: column; } nav { flex-wrap: wrap; } }

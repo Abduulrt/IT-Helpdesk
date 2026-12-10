@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Meld inn et IT-problem</h2>
+<p>Beskriv problemet så tydelig som mulig.</p>
+<form class="ticket-form" method="post">
+    <label for="name">Navn</label>
+    <input id="name" name="name" maxlength="100" required value="{{ request.form.get('name', '') }}">
+    <label for="email">E-post</label>
+    <input id="email" name="email" type="email" maxlength="150" required value="{{ request.form.get('email', '') }}">
+    <label for="category">Kategori</label>
+    <select id="category" name="category" required>
+        <option value="">Velg kategori</option>
+        {% for item in ["PC", "Internett", "Skriver", "Programvare", "Brukerkonto", "Annet"] %}
+        <option value="{{ item }}" {% if request.form.get('category') == item %}selected{% endif %}>{{ item }}</option>
+        {% endfor %}
+    </select>
+    <label for="description">Beskrivelse av problemet</label>
+    <textarea id="description" name="description" rows="5" required>{{ request.form.get('description', '') }}</textarea>
+    <label for="priority">Prioritet</label>
+    <select id="priority" name="priority">
+        {% for item in ["Lav", "Middels", "Høy"] %}
+        <option value="{{ item }}" {% if request.form.get('priority', 'Middels') == item %}selected{% endif %}>{{ item }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Send inn supportsak</button>
+</form>
+{% endblock %}

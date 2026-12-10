@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="title-row">
+    <div><h2>Supportsaker</h2><p>Oversikt over problemer som er meldt inn.</p></div>
+    <a class="button" href="{{ url_for('new_ticket') }}">+ Ny sak</a>
+</div>
+{% if tickets %}
+<div class="table-scroll">
+<table>
+    <thead><tr><th>#</th><th>Bruker</th><th>Kategori</th><th>Problem</th><th>Prioritet</th><th>Status</th><th>Oppdater</th></tr></thead>
+    <tbody>
+    {% for ticket in tickets %}
+    <tr>
+        <td>{{ ticket.id }}</td>
+        <td>{{ ticket.name }}<small>{{ ticket.email }}</small></td>
+        <td>{{ ticket.category }}</td>
+        <td class="description">{{ ticket.description }}</td>
+        <td>{{ ticket.priority }}</td>
+        <td><span class="status">{{ ticket.status }}</span></td>
+        <td>
+            <form class="inline-form" action="{{ url_for('update_ticket', ticket_id=ticket.id) }}" method="post">
+                <select name="status" aria-label="Velg status">
+                    {% for status in ["Ny", "Under arbeid", "Ferdig"] %}
+                    <option value="{{ status }}" {% if ticket.status == status %}selected{% endif %}>{{ status }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit">Lagre</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<div class="empty"><h3>Ingen saker ennå</h3><p>Registrer en supportsak for å komme i gang.</p><a class="button" href="{{ url_for('new_ticket') }}">Meld inn problem</a></div>
+{% endif %}
+{% endblock %}
